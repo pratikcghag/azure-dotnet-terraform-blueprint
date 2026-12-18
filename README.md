@@ -1,6 +1,6 @@
 # azure-dotnet-terraform-blueprint
 
-[![Terraform Validate](https://github.com/pratikghag1089/azure-dotnet-terraform-blueprint/actions/workflows/terraform-validate.yml/badge.svg)](https://github.com/pratikghag1089/azure-dotnet-terraform-blueprint/actions/workflows/terraform-validate.yml)
+[![Terraform Validate](https://github.com/pratikcghag/azure-dotnet-terraform-blueprint/actions/workflows/terraform-validate.yml/badge.svg)](https://github.com/pratikcghag/azure-dotnet-terraform-blueprint/actions/workflows/terraform-validate.yml)
 [![Terraform >= 1.7](https://img.shields.io/badge/Terraform-%3E%3D1.7-7B42BC)](https://www.terraform.io/)
 [![Azure](https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4)](https://azure.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
