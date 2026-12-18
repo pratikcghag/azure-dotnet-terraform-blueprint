@@ -56,10 +56,11 @@ resource "azurerm_linux_web_app" "this" {
   }
 
   site_config {
-    always_on           = var.sku_name != "F1" && var.sku_name != "D1"
-    health_check_path   = "/health"
-    ftps_state          = "Disabled"
-    minimum_tls_version = "1.2"
+    always_on                         = var.sku_name != "F1" && var.sku_name != "D1"
+    health_check_path                 = "/health"
+    health_check_eviction_time_in_min = 5
+    ftps_state                        = "Disabled"
+    minimum_tls_version               = "1.2"
 
     application_stack {
       dotnet_version = "9.0"
@@ -90,10 +91,11 @@ resource "azurerm_linux_web_app_slot" "staging" {
   }
 
   site_config {
-    always_on           = true
-    health_check_path   = "/health"
-    ftps_state          = "Disabled"
-    minimum_tls_version = "1.2"
+    always_on                         = true
+    health_check_path                 = "/health"
+    health_check_eviction_time_in_min = 5
+    ftps_state                        = "Disabled"
+    minimum_tls_version               = "1.2"
 
     application_stack {
       dotnet_version = "9.0"
