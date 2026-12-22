@@ -1,4 +1,4 @@
-name: Deploy via Azure OIDC (Reference)
+name: Plan via Azure OIDC (Reference)
 
 on:
   workflow_dispatch:
@@ -17,13 +17,13 @@ permissions:
   contents: read
 
 jobs:
-  plan-and-apply:
+  plan:
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Azure Login (OIDC — Zero Long-Lived Secrets)
+      - name: Azure Login (OIDC, no stored cloud secrets)
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}

@@ -108,6 +108,14 @@ resource "azurerm_linux_web_app_slot" "staging" {
   }
 }
 
+# The slot has its own identity, so it needs its own access to Key Vault.
+resource "azurerm_role_assignment" "kv_secrets_user_staging" {
+  count                = var.enable_staging_slot ? 1 : 0
+  scope                = var.key_vault_id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id         = azurerm_linux_web_app_slot.staging[0].identity[0].principal_id
+}
+
 output "web_app_url" {
   value = "https://${azurerm_linux_web_app.this.default_hostname}"
 }

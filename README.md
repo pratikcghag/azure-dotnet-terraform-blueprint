@@ -5,7 +5,7 @@
 [![Azure](https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4)](https://azure.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 
-**Production-ready, modular Terraform IaC blueprint for enterprise `.NET 9` / Blazor + Azure SQL applications** — featuring **SystemAssigned Managed Identity, Key Vault RBAC, zero-downtime Staging Slots, Application Insights, and GitHub Actions OIDC**.
+**A starting point for running a .NET 9 or Blazor app with Azure SQL**, as small Terraform modules: App Service with a staging slot, managed identity, Key Vault with RBAC, Application Insights, and GitHub Actions sign-in through OIDC.
 
 ---
 
@@ -13,7 +13,7 @@
 
 ```mermaid
 flowchart TB
-    GH["GitHub Actions\n(Entra ID OIDC · Zero Static Secrets)"] -->|terraform plan / apply| RG
+    GH["GitHub Actions\n(Entra ID OIDC · Zero Static Secrets)"] -->|terraform plan| RG
 
     subgraph RG["Azure Resource Group (rg-project-env)"]
         ASP["Linux App Service (.NET 9)\nHTTPS-Only · TLS 1.2 · /health"]
@@ -45,8 +45,18 @@ flowchart TB
 ## Environments & Security
 
 - **Dev (`environments/dev`)**: Cost-optimized (~$24/mo) using `B1` App Service + `Basic` Azure SQL.
-- **Prod (`environments/prod`)**: Production-grade (~$206/mo) using `P1v3` with zero-downtime `staging` slot, `S2` Azure SQL, and 90-day log retention.
+- **Prod (`environments/prod`)**: Larger setup (~$206/mo) using `P1v3` with zero-downtime `staging` slot, `S2` Azure SQL, and 90-day log retention.
 - See [Cost & Security Architecture](docs/cost-and-security.md) for the full breakdown and [OIDC Deploy Workflow](.github/workflows/deploy-oidc-example.yml) for secretless CI/CD.
+
+- Costs are rough estimates for East US 2. Check the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) before you deploy.
+
+### Before Production
+
+This is a reference, and it keeps some things simple. You will want to add:
+
+- **Remote state.** No backend is configured, so state stays on the machine that runs Terraform. That is also why the example workflow only plans and never applies.
+- **Private networking.** Azure SQL accepts connections from any Azure service (`AllowAzureServices`). Use a private endpoint or VNet integration instead.
+- **Entra ID sign-in for SQL.** The modules create a SQL admin with a password.
 
 ---
 
@@ -64,4 +74,4 @@ Every push runs `terraform fmt -check -recursive` and `terraform validate` acros
 
 ## Author
 
-Built by **[Pratik C. Ghag](https://www.linkedin.com/in/pratik-ghag/)** — Technical Lead · Enterprise .NET, Blazor, SQL Server & Azure.
+Built by **[Pratik C. Ghag](https://www.linkedin.com/in/pratik-ghag/)**, Technical Lead · Enterprise .NET, Blazor, SQL Server & Azure.
